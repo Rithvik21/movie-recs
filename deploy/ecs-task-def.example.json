@@ -1,0 +1,30 @@
+{
+  "family": "movie-recs-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::<account>:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "movie-recs",
+      "image": "<your_ecr_repo>:latest",
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "hostPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true,
+      "environment": [
+        {
+          "name": "DATA_PATH",
+          "value": "/app/data/sample_ratings.csv"
+        }
+      ]
+    }
+  ]
+}
